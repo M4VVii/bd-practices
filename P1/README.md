@@ -8,7 +8,7 @@
   <table>
     <tr>
       <td align="center" valign="middle">
-        <img src="logos/ipn.webp" alt="Logo IPN" width="100">
+        <img src="../logos/ipn.webp" alt="Logo IPN" width="100">
       </td>
       <td align="center" valign="middle">
         <strong>INSTITUTO POLITÉCNICO NACIONAL</strong><br>
@@ -17,7 +17,7 @@
         Bases de Datos — Práctica 1: Modelo Entidad-Relación<br>
       </td>
       <td align="center" valign="middle">
-        <img src="logos/escom.webp" alt="Logo ESCOM" width="140">
+        <img src="../logos/escom.webp" alt="Logo ESCOM" width="140">
       </td>
     </tr>
   </table>
