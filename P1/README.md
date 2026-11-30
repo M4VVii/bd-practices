@@ -64,9 +64,6 @@ Esta práctica establece la infraestructura técnica de trabajo para todo el sem
  ┣ 📂 evidencias/
  ┃ ┣ 📂 docker/                                 # Capturas de despliegue, conexión y prueba de persistencia
  ┃ ┗ 📂 git/                                    # Capturas de grafo de commits, ramas y Pull Request fusionado
- ┣ 📂 logos/
- ┃ ┣ 📜 escom.webp                              # Escudo institucional ESCOM
- ┃ ┗ 📜 ipn.webp                                # Escudo institucional IPN
  ┣ 📂 modelo/
  ┃ ┗ 📜 diagrama-er.webp                        # Diagrama Entidad-Relación en notación Chen
  ┗ 📜 README.md                                 # Documentación principal e investigaciones de los Ejercicios 1 y 2
