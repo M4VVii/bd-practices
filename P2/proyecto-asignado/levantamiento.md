@@ -1,34 +1,66 @@
+<table align="center" width="100%">
+  <tr>
+    <td align="center" width="20%">
+      <img src="../../logos/ipn.webp" alt="Logo IPN" width="95">
+    </td>
+    <td align="center" width="60%">
+      <strong>INSTITUTO POLITÉCNICO NACIONAL</strong><br>
+      <strong>ESCUELA SUPERIOR DE CÓMPUTO (ESCOM)</strong><br>
+      Ingeniería en Inteligencia Artificial<br>
+      Unidad de Aprendizaje: <strong>Bases de Datos</strong><br>
+      Docente: Hurtado Avilés Gabriel
+    </td>
+    <td align="center" width="20%">
+      <img src="../../logos/escom.webp" alt="Logo ESCOM" width="105">
+    </td>
+  </tr>
+</table>
+
 <div align="center">
+
+### Práctica 2: Modelo Entidad-Relación Extendido
 
 # Bitácora de Levantamiento, Puesta en Funcionamiento y Evidencia
 
 </div>
 
-<div align="justify">
+<table align="center" width="100%">
+  <tr>
+    <td><strong>Alumno</strong></td>
+    <td>Adrián Valencia Villanueva (GitHub: <a href="https://github.com/M4VVii">M4VVii</a>)</td>
+  </tr>
+  <tr>
+    <td><strong>Proyecto Asignado</strong></td>
+    <td>Sistema de Visualización de Datos Sísmicos de México (DWSismos)</td>
+  </tr>
+  <tr>
+    <td><strong>Repositorio Base (Upstream)</strong></td>
+    <td><a href="https://github.com/gabrielhuav/Seismic-Data-Visualization-System">gabrielhuav/Seismic-Data-Visualization-System</a></td>
+  </tr>
+  <tr>
+    <td><strong>Repositorio Personal (Fork)</strong></td>
+    <td><a href="https://github.com/M4VVii/Seismic-Data-Visualization-System">M4VVii/Seismic-Data-Visualization-System</a></td>
+  </tr>
+  <tr>
+    <td><strong>Entorno de Despliegue</strong></td>
+    <td>Linux Mint (x86_64) / Docker Engine v24+ / Docker Compose</td>
+  </tr>
+</table>
 
-**Institución:** Instituto Politécnico Nacional (IPN) — Escuela Superior de Cómputo (ESCOM)  
-**Asignatura:** Bases de Datos  
-**Alumno:** Adrián Valencia Villanueva  
-**Proyecto Asignado:** Sistema de Visualización de Datos Sísmicos de México  
-**Repositorio Base (Upstream):** [gabrielhuav/Seismic-Data-Visualization-System](https://github.com/gabrielhuav/Seismic-Data-Visualization-System)  
-**Repositorio Personal (Fork):** [M4VVii/Seismic-Data-Visualization-System](https://github.com/M4VVii/Seismic-Data-Visualization-System)  
-**Entorno de Despliegue:** Linux Mint (x86_64) / Docker Engine v24+ / Docker Compose  
+---
+
+<div align="justify">
 
 ## 1. Requisitos del Sistema y Arquitectura de Contenedores
 
-La aplicación opera bajo una arquitectura multicapa containerizada administrada por Docker Compose:
+La aplicación opera bajo una arquitectura multicapa containerizada administrada por **Docker Compose**:
 
-* **Servidor Web & Aplicación:**
-  * **Imagen / Contenedor:** `seismic-data-visualization-system-web-1` (PHP 8.2 + Apache 2.4)
-  * **Puerto Mapeado:** `0.0.0.0:80 -> 80/tcp`
-  * **Directorio Raíz en Contenedor:** `/var/www/html`
-* **Gestor de Base de Datos:**
-  * **Imagen / Contenedor:** `seismic-data-visualization-system-db-1` (PostgreSQL 17)
-  * **Puerto Mapeado:** `0.0.0.0:5433 -> 5432/tcp`
-  * **Base de Datos Activa:** `datawarehouse`
-  * **Usuario:** `postgres`
-* **Red Interna:** `seismic-data-visualization-system_app-network`
-* **Volumen Persistente:** `seismic-data-visualization-system_postgres_data`
+| Componente | Imagen / Contenedor | Configuración y Mapeo |
+| :--- | :--- | :--- |
+| **Servidor Web & Aplicación** | `seismic-data-visualization-system-web-1` (PHP 8.2 + Apache 2.4) | **Puerto:** `0.0.0.0:80 -> 80/tcp`<br>**Directorio Raíz:** `/var/www/html` |
+| **Gestor de Base de Datos** | `seismic-data-visualization-system-db-1` (PostgreSQL 17) | **Puerto:** `0.0.0.0:5433 -> 5432/tcp`<br>**Base de Datos Activa:** `datawarehouse`<br>**Usuario:** `postgres` |
+| **Red Interna** | `seismic-data-visualization-system_app-network` | Comunicación aislada entre servicios web y motor relacional |
+| **Volumen Persistente** | `seismic-data-visualization-system_postgres_data` | Almacenamiento persistente de los datos de PostgreSQL |
 
 ## 2. Despliegue Paso a Paso
 
@@ -60,7 +92,7 @@ Durante el proceso de levantamiento local se diagnosticaron y resolvieron cuatro
 
 ### Incidencia 1: Error de puerto ocupado (`Bind for 0.0.0.0:5433 failed`)
 * **Síntoma:** Al ejecutar `docker compose up -d`, la terminal arrojó `Error response from daemon: driver failed programming external connectivity on endpoint ... Bind for 0.0.0.0:5433 failed: port is already allocated`.
-* **Causa Raíz:** Instancias previas de contenedores locales mantenían ocupado el puerto host 5433.
+* **Causa Raíz:** Instancias previas de contenedores locales mantenían ocupado el puerto host `5433`.
 * **Solución Aplicada:** Detención de todos los contenedores activos antes de reestructurar la red:
   ```bash
   docker stop $(docker ps -q)
@@ -104,7 +136,7 @@ Tras completar la ingesta de los archivos SQL, se verificó la carga de **319,59
 ```sql
 SELECT COUNT(*) AS total_sismos_cargados FROM dim_sismos;
 ```
-*(Resultado: 319592 rows)*
+*(Resultado: `319592 rows`)*
 
 Posteriormente, se ejecutó la consulta oficial para extraer los 5 sismos de mayor magnitud registrados en PostgreSQL con la base de datos completa:
 
