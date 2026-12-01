@@ -8,7 +8,7 @@
   <table>
     <tr>
       <td align="center" valign="middle">
-        <img src="logos/ipn.webp" alt="Logo IPN" width="100">
+        <img src="../logos/ipn.webp" alt="Logo IPN" width="100">
       </td>
       <td align="center" valign="middle">
         <strong>INSTITUTO POLITÉCNICO NACIONAL</strong><br>
@@ -17,7 +17,7 @@
         Bases de Datos — Práctica 3: Transformación EER a Relacional<br>
       </td>
       <td align="center" valign="middle">
-        <img src="logos/escom.webp" alt="Logo ESCOM" width="140">
+        <img src="../logos/escom.webp" alt="Logo ESCOM" width="140">
       </td>
     </tr>
   </table>
@@ -58,7 +58,6 @@ Esta práctica aborda el ciclo completo de diseño e implementación relacional 
  ┣ 📂 entorno/
  ┃ ┗ 📜 compose.yaml                            # Servicio PostgreSQL 17
  ┣ 📂 evidencias/                               # Capturas de ejecución en contenedores Docker y consola psql
- ┣ 📂 logos/                                    # Escudos institucionales
  ┣ 📂 proyecto-asignado/
  ┃ ┣ 📂 cambios/
  ┃ ┃ ┣ 📜 cambio-M4VVii.pdf                     # Propuesta técnica de detección de anomalías
